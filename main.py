@@ -32,8 +32,11 @@ def solve(data):
     for _ in range(a[0]):
         n, m, s = a[i], a[i + 1], a[i + 2]
         i += 3
-        hubs = a[i:i + s]
+        # Spec guarantees distinct hubs; dedupe anyway (s <= 10, free)
+        # so a repeated hub can never double-count.
+        hubs = list(dict.fromkeys(a[i:i + s]))
         i += s
+        s = len(hubs)
         if s == n:
             i += 3 * m
             out.append(f"{n} 0")
